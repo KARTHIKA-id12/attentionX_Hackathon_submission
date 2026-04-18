@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AttentionX — Demo Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #08080F; --bg2: #0F0F1A; --bg3: #161625;
+    --border: rgba(255,255,255,0.08); --border2: rgba(255,255,255,0.14);
+    --text: #F0F0FF; --muted: #7070A0; --muted2: #4A4A70;
+    --accent: #FF3B6B; --accent2: #FF6B8A;
+    --teal: #00E5B0; --purple: #9B6BFF; --yellow: #FFD166;
+    --fh: 'Syne', sans-serif; --fb: 'DM Sans', sans-serif; --fm: 'JetBrains Mono', monospace;
+  }
+  body { background: var(--bg); color: var(--text); font-family: var(--fb); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+  h1,h2,h3 { font-family: var(--fh); }
+  .c { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── Noise ── */
+  body::before {
+    content:''; position:fixed; inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity:0.025; pointer-events:none; z-index:0;
+  }
+
+  /* ── Nav ── */
+  nav {
+    position:sticky; top:0; z-index:100; border-bottom:1px solid var(--border);
+    background:rgba(8,8,15,0.85); backdrop-filter:blur(16px);
+  }
+  .nav-inner { display:flex; align-items:center; gap:32px; height:60px; }
+  .logo { display:flex; align-items:center; gap:8px; font-family:var(--fh); font-size:18px; font-weight:700; color:var(--text); text-decoration:none; letter-spacing:-0.02em; }
+  .logo span.z { color:var(--accent); font-size:20px; }
+  .nav-pill { background:rgba(255,59,107,0.1); border:1px solid rgba(255,59,107,0.25); color:var(--accent2); font-size:11px; font-family:var(--fm); padding:4px 10px; border-radius:6px; margin-left:auto; }
+
+  /* ── Hero ── */
+  .hero { position:relative; overflow:hidden; padding:90px 0 70px; text-align:center; }
+  .hero-glow { position:absolute; top:-20%; left:50%; transform:translateX(-50%); width:700px; height:700px; border-radius:50%; background:radial-gradient(ellipse,rgba(255,59,107,0.13) 0%,transparent 70%); pointer-events:none; }
+  .hero-badge { display:inline-flex; align-items:center; gap:7px; background:rgba(255,59,107,0.1); border:1px solid rgba(255,59,107,0.25); color:var(--accent2); font-size:12px; font-family:var(--fm); padding:5px 14px; border-radius:100px; margin-bottom:28px; }
+  .hero h1 { font-size:clamp(44px,8vw,78px); font-weight:800; letter-spacing:-0.04em; line-height:1.0; margin-bottom:20px; }
+  .grad { background:linear-gradient(90deg,var(--accent) 0%,var(--purple) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .hero-sub { font-size:18px; color:var(--muted); max-width:520px; margin:0 auto 36px; line-height:1.7; }
+  .hero-btns { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+  .btn-primary { display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:#fff; text-decoration:none; font-family:var(--fh); font-size:15px; font-weight:600; padding:13px 26px; border-radius:10px; transition:opacity 0.2s; border:none; cursor:pointer; }
+  .btn-primary:hover { opacity:0.85; }
+  .btn-ghost { display:inline-flex; align-items:center; gap:8px; background:var(--bg2); color:var(--text); text-decoration:none; font-size:14px; font-weight:500; padding:13px 22px; border-radius:10px; border:1px solid var(--border2); transition:border-color 0.15s; }
+  .btn-ghost:hover { border-color:var(--accent); color:var(--accent); }
+
+  /* ── Stats bar ── */
+  .stats { border-top:1px solid var(--border); border-bottom:1px solid var(--border); background:var(--bg2); padding:22px 0; }
+  .stats-inner { display:flex; justify-content:space-around; flex-wrap:wrap; gap:20px; }
+  .stat { text-align:center; }
+  .stat-v { display:block; font-family:var(--fh); font-size:30px; font-weight:800; color:var(--accent); letter-spacing:-0.03em; }
+  .stat-l { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; }
+
+  /* ── Section ── */
+  .sec { padding:72px 0; }
+  .sec-dark { background:var(--bg2); }
+  .sec-h { text-align:center; margin-bottom:48px; }
+  .sec-h h2 { font-size:clamp(26px,4vw,40px); font-weight:700; letter-spacing:-0.03em; margin-bottom:8px; }
+  .sec-h p { color:var(--muted); font-size:16px; }
+
+  /* ── Pipeline ── */
+  .pipeline { display:flex; flex-wrap:wrap; justify-content:center; gap:0; }
+  .pip-step {
+    background:var(--bg); border:1px solid var(--border); padding:24px 20px;
+    text-align:center; flex:1; min-width:140px; max-width:180px;
+    position:relative; transition:background 0.2s;
+  }
+  .pip-step:hover { background:var(--bg2); }
+  .pip-step:first-child { border-radius:12px 0 0 12px; }
+  .pip-step:last-child  { border-radius:0 12px 12px 0; }
+  .pip-ico { font-size:26px; display:block; margin-bottom:10px; }
+  .pip-tool { font-family:var(--fm); font-size:11px; color:var(--accent); background:rgba(255,59,107,0.1); border:1px solid rgba(255,59,107,0.2); padding:2px 8px; border-radius:4px; display:inline-block; margin-bottom:8px; }
+  .pip-step h3 { font-size:14px; font-weight:600; margin-bottom:5px; }
+  .pip-step p { font-size:12px; color:var(--muted); line-height:1.5; }
+  .pip-arrow { position:absolute; right:-10px; top:50%; transform:translateY(-50%); color:var(--muted2); font-size:16px; z-index:2; background:var(--bg); padding:2px 0; }
+
+  /* ── Features ── */
+  .feat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
+  .feat-card { background:var(--bg2); border:1px solid var(--border); border-radius:16px; padding:26px; transition:border-color 0.2s,transform 0.2s; }
+  .feat-card:hover { border-color:var(--border2); transform:translateY(-3px); }
+  .feat-icon { width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; margin-bottom:16px; font-size:18px; }
+  .feat-card h3 { font-size:15px; font-weight:600; margin-bottom:8px; }
+  .feat-card p  { font-size:13px; color:var(--muted); line-height:1.6; }
+
+  /* ── UI Preview (simulated app screenshot) ── */
+  .preview-wrap { border-radius:16px; overflow:hidden; border:1px solid var(--border2); box-shadow:0 32px 64px rgba(0,0,0,0.5); }
+  .preview-bar { background:var(--bg3); padding:12px 16px; display:flex; align-items:center; gap:8px; }
+  .prev-dot { width:10px; height:10px; border-radius:50%; }
+  .prev-url { flex:1; background:var(--bg); border:1px solid var(--border); border-radius:6px; height:22px; margin:0 16px; display:flex; align-items:center; padding:0 10px; }
+  .prev-url span { font-family:var(--fm); font-size:10px; color:var(--muted); }
+  .preview-app { background:var(--bg); padding:32px; }
+  /* Simulated upload card */
+  .sim-card { background:var(--bg2); border:1px solid var(--border); border-radius:14px; padding:22px; max-width:600px; margin:0 auto; }
+  .sim-card-head { display:flex; align-items:center; gap:8px; font-family:var(--fm); font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:18px; }
+  .sim-dz { border:2px dashed var(--border2); border-radius:10px; padding:36px; text-align:center; background:var(--bg3); }
+  .sim-dz-ico { font-size:32px; display:block; margin-bottom:12px; }
+  .sim-dz h4 { font-size:15px; font-weight:500; margin-bottom:6px; }
+  .sim-dz p { font-size:12px; color:var(--muted); }
+  .sim-progress { margin-top:20px; }
+  .sim-prog-label { display:flex; justify-content:space-between; font-size:13px; margin-bottom:8px; }
+  .sim-prog-label span:last-child { font-family:var(--fm); color:var(--accent); }
+  .sim-track { height:6px; background:var(--bg3); border-radius:3px; overflow:hidden; }
+  .sim-fill { height:100%; border-radius:3px; background:linear-gradient(90deg,var(--accent),var(--purple)); width:72%; }
+  .sim-stage { display:inline-flex; align-items:center; gap:8px; background:rgba(0,229,176,0.1); border:1px solid rgba(0,229,176,0.2); color:var(--teal); font-size:11px; font-family:var(--fm); padding:5px 12px; border-radius:100px; margin-top:12px; }
+  /* clip cards preview */
+  .sim-clips { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:20px; }
+  .sim-clip { background:var(--bg2); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:10px; padding:16px; }
+  .sim-clip-num { font-family:var(--fm); font-size:10px; color:var(--accent); background:rgba(255,59,107,0.1); display:inline-block; padding:2px 7px; border-radius:4px; margin-bottom:8px; }
+  .sim-clip h4 { font-family:var(--fh); font-size:14px; font-weight:800; background:linear-gradient(90deg,var(--accent),var(--purple)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:6px; line-height:1.2; }
+  .sim-clip p { font-size:11px; color:var(--muted); line-height:1.5; }
+  .sim-clip-dl { display:flex; align-items:center; gap:5px; margin-top:10px; font-size:11px; color:var(--accent2); background:rgba(255,59,107,0.1); padding:5px 10px; border-radius:6px; width:fit-content; }
+
+  /* ── CTA ── */
+  .cta { text-align:center; padding:72px 0; }
+  .cta-inner { position:relative; background:var(--bg2); border:1px solid var(--border); border-radius:20px; padding:60px 40px; overflow:hidden; }
+  .cta-glow { position:absolute; top:-50%; left:50%; transform:translateX(-50%); width:500px; height:300px; border-radius:50%; background:radial-gradient(ellipse,rgba(255,59,107,0.1) 0%,transparent 70%); pointer-events:none; }
+  .cta-inner h2 { font-size:clamp(26px,4vw,38px); font-weight:800; letter-spacing:-0.03em; margin-bottom:12px; position:relative; }
+  .cta-inner p { color:var(--muted); font-size:16px; margin-bottom:28px; position:relative; }
+
+  /* ── Footer ── */
+  footer { border-top:1px solid var(--border); padding:24px 0; text-align:center; font-size:13px; color:var(--muted2); }
+  footer strong { color:var(--muted); }
+
+  /* ── Highlight shimmer on page load ── */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  .hero h1 { animation: fadeUp 0.6s ease both 0.1s; }
+  .hero-sub { animation: fadeUp 0.6s ease both 0.2s; }
+  .hero-btns { animation: fadeUp 0.6s ease both 0.3s; }
+</style>
+</head>
+<body>
+
+<!-- ── Nav ── -->
+<nav>
+  <div class="c nav-inner">
+    <a href="#" class="logo"><span class="z">⚡</span> AttentionX</a>
+    <span class="nav-pill">AttentionX AI Hackathon · UnsaidTalks</span>
+  </div>
+</nav>
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="c" style="position:relative;z-index:1">
+    <div class="hero-badge">⚡ Multimodal AI · Gemini · Whisper · MediaPipe</div>
+    <h1>One lecture.<br><span class="grad">A week of viral clips.</span></h1>
+    <p class="hero-sub">AttentionX automatically finds emotional peaks, smart-crops to 9:16 vertical, and burns karaoke captions — turning any long-form video into ready-to-post Reels and TikToks.</p>
+    <div class="hero-btns">
+      <a href="https://github.com/your-username/attentionx" class="btn-primary">⭐ View on GitHub</a>
+      <a href="https://drive.google.com/your-demo-link" class="btn-ghost">▶ Watch demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Stats ── -->
+<div class="stats">
+  <div class="c stats-inner">
+    <div class="stat"><span class="stat-v">6</span><span class="stat-l">AI pipeline stages</span></div>
+    <div class="stat"><span class="stat-v">9:16</span><span class="stat-l">output format</span></div>
+    <div class="stat"><span class="stat-v">3</span><span class="stat-l">AI models combined</span></div>
+    <div class="stat"><span class="stat-v">100%</span><span class="stat-l">automated</span></div>
+  </div>
+</div>
+
+<!-- ── Pipeline ── -->
+<section class="sec">
+  <div class="c">
+    <div class="sec-h">
+      <h2>The AI Pipeline</h2>
+      <p>Six stages, fully automated — from raw footage to download-ready vertical clips</p>
+    </div>
+    <div class="pipeline">
+      <div class="pip-step">
+        <span class="pip-ico">🎵</span>
+        <span class="pip-tool">FFmpeg</span>
+        <h3>Audio Extract</h3>
+        <p>Clean mono 16kHz WAV from any video format</p>
+        <span class="pip-arrow">›</span>
+      </div>
+      <div class="pip-step">
+        <span class="pip-ico">📝</span>
+        <span class="pip-tool">Whisper</span>
+        <h3>Transcribe</h3>
+        <p>Word-level timestamps for every sentence spoken</p>
+        <span class="pip-arrow">›</span>
+      </div>
+      <div class="pip-step">
+        <span class="pip-ico">📊</span>
+        <span class="pip-tool">Librosa</span>
+        <h3>Energy Peaks</h3>
+        <p>RMS analysis finds loudest, most passionate moments</p>
+        <span class="pip-arrow">›</span>
+      </div>
+      <div class="pip-step">
+        <span class="pip-ico">🤖</span>
+        <span class="pip-tool">Gemini 1.5</span>
+        <h3>Rank Moments</h3>
+        <p>Reads transcript, picks viral-worthy segments + hooks</p>
+        <span class="pip-arrow">›</span>
+      </div>
+      <div class="pip-step">
+        <span class="pip-ico">✂️</span>
+        <span class="pip-tool">MediaPipe</span>
+        <h3>Smart Crop</h3>
+        <p>Face-tracks speaker, crops to 9:16 with smooth follow</p>
+        <span class="pip-arrow">›</span>
+      </div>
+      <div class="pip-step">
+        <span class="pip-ico">💬</span>
+        <span class="pip-tool">MoviePy</span>
+        <h3>Captions</h3>
+        <p>Word-highlight karaoke captions + hook headline overlay</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── App UI Preview ── -->
+<section class="sec sec-dark">
+  <div class="c">
+    <div class="sec-h">
+      <h2>Clean, professional UI</h2>
+      <p>React frontend with real-time AI progress and one-click downloads</p>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview-bar">
+        <div class="prev-dot" style="background:#ff5f57"></div>
+        <div class="prev-dot" style="background:#febc2e"></div>
+        <div class="prev-dot" style="background:#28c840"></div>
+        <div class="prev-url"><span>localhost:3000/results/abc-123</span></div>
+      </div>
+      <div class="preview-app">
+        <!-- Simulated processing state -->
+        <div class="sim-card">
+          <div class="sim-card-head">🎬 processing — mentorship_session.mp4</div>
+          <div class="sim-progress">
+            <div class="sim-prog-label"><span>AI is identifying best moments…</span><span>72%</span></div>
+            <div class="sim-track"><div class="sim-fill"></div></div>
+            <span class="sim-stage">● Gemini 1.5 Flash — ranking segments</span>
+          </div>
+        </div>
+        <!-- Simulated clip results -->
+        <div class="sim-clips" style="margin-top:28px">
+          <div class="sim-clip">
+            <span class="sim-clip-num">Clip 01</span>
+            <h4>THIS CHANGED EVERYTHING FOR ME</h4>
+            <p>The moment you realize your biggest obstacle is your mindset…</p>
+            <div class="sim-clip-dl">⬇ Download clip</div>
+          </div>
+          <div class="sim-clip">
+            <span class="sim-clip-num">Clip 02</span>
+            <h4>NOBODY TALKS ABOUT THIS</h4>
+            <p>The one interview skill that separates top candidates from the rest…</p>
+            <div class="sim-clip-dl">⬇ Download clip</div>
+          </div>
+          <div class="sim-clip">
+            <span class="sim-clip-num">Clip 03</span>
+            <h4>STOP DOING THIS IN INTERVIEWS</h4>
+            <p>Most candidates make this mistake without knowing it hurts their chances…</p>
+            <div class="sim-clip-dl">⬇ Download clip</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Features ── -->
+<section class="sec">
+  <div class="c">
+    <div class="sec-h">
+      <h2>Built to win on every criterion</h2>
+      <p>Designed specifically for the AttentionX AI Hackathon evaluation rubric</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-icon" style="background:rgba(255,59,107,0.1)">🎯</div>
+        <h3>Impact (20%)</h3>
+        <p>End-to-end pipeline: upload a 60-min video, download 3 viral-ready 9:16 clips with captions in minutes.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:rgba(155,107,255,0.1)">💡</div>
+        <h3>Innovation (20%)</h3>
+        <p>Combines Librosa energy analysis with Gemini semantic scoring — dual-signal virality detection no one else is doing.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:rgba(0,229,176,0.1)">⚙️</div>
+        <h3>Technical Execution (20%)</h3>
+        <p>Clean FastAPI backend, async processing pipeline, Pydantic models, modular processor.py, Docker support.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:rgba(255,209,102,0.1)">✨</div>
+        <h3>User Experience (25%)</h3>
+        <p>React SPA with drag-drop upload, real-time progress milestones, expandable clip cards, one-click bulk download.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta">
+  <div class="c">
+    <div class="cta-inner">
+      <div class="cta-glow"></div>
+      <h2>Ready to explore the code?</h2>
+      <p>Full source code on GitHub — FastAPI backend, React frontend, complete AI pipeline.</p>
+      <div class="hero-btns">
+        <a href="https://github.com/your-username/attentionx" class="btn-primary">⭐ View on GitHub</a>
+        <a href="https://drive.google.com/your-demo-link" class="btn-ghost">▶ Watch demo video</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="c">
+    Built for the <strong>AttentionX AI Hackathon</strong> · UnsaidTalks · 2026
+  </div>
+</footer>
+
+</body>
+</html>

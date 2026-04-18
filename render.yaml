@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: attentionx-backend
+    env: docker
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    envVars:
+      - key: GEMINI_API_KEY
+        value: "AIzaSyBSaYkgLHK0W6lPV4RiZcIilAIv-KXUef4"
+
+  - type: web
+    name: attentionx-frontend
+    env: static
+    buildCommand: "cd frontend && npm install && npm run build"
+    publishPath: frontend/build
+    envVars:
+      - key: REACT_APP_API_URL
+        fromService:
+          type: web
+          name: attentionx-backend
+          envVarKey: RENDER_EXTERNAL_URL
